@@ -1,0 +1,15 @@
+{
+  "name": "example-gui",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Windowed GUI for rigGenImage: pick backend/model, edit prompt, preview generated image",
+  "window": { "width": 960, "height": 720, "title": "example-gui - rigGenImage" },
+  "dependencies": [
+    { "name": "rigComponent", "url": "https://github.com/rigkid/rigComponent.git", "ref": "main" },
+    { "name": "rigSystems", "url": "https://github.com/rigkid/rigSystems.git", "ref": "main" },
+    { "name": "rigImGui", "url": "https://github.com/rigkid/rigImGui.git", "ref": "main" },
+    { "name": "rigImage", "url": "https://github.com/rigkid/rigImage.git", "ref": "main" },
+    { "name": "rigGenImage", "url": "https://github.com/rigkid/rigGenImage.git", "ref": "main" }
+  ]
+}
+

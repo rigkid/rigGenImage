@@ -66,7 +66,9 @@ cost more.
 you need `libcurl4` at runtime and `libcurl4-openssl-dev` to build. Generation is network-bound
 and off the frame loop. Keep this pack off lean installs that omit curl.
 
-## Build the example
+## Build the examples
+
+Headless CLI / smoke (`examples/genimage`):
 
 ```bash
 cmake -S packs/rigGenImage/examples/genimage -B packs/rigGenImage/examples/genimage/build
@@ -76,6 +78,14 @@ cmake --build packs/rigGenImage/examples/genimage/build --target example-genimag
 # Live (needs HF_TOKEN):
 HF_TOKEN=hf_... ./packs/rigGenImage/examples/genimage/build/bin/example-genimage \
   --prompt "a red cube on a table" --out /tmp/cube.png
+```
+
+Windowed GUI (`examples/example-gui` — stays open even when `HF_TOKEN` is unset):
+
+```bash
+cmake -S packs/rigGenImage/examples/example-gui -B packs/rigGenImage/examples/example-gui/build
+cmake --build packs/rigGenImage/examples/example-gui/build --target example-gui
+./packs/rigGenImage/examples/example-gui/build/bin/example-gui
 ```
 
 ## Agent hosts
