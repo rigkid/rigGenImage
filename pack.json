@@ -1,0 +1,13 @@
+{
+  "name": "rigGenImage",
+  "url": "https://github.com/rigkid/rigGenImage.git",
+  "ref": "main",
+  "version": "0.2.0",
+  "author": "Rigkid",
+  "license": "MIT Rigkid Contributors",
+  "description": "Image-generation trunk: GenImageService + IGenImageBackend registry, built-in Hugging Face cloud backend (libcurl optional, HF_TOKEN). Local engines are leaf packs.",
+  "dependencies": [],
+  "include_paths": [
+    "src"
+  ]
+}

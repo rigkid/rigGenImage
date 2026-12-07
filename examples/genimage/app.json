@@ -1,0 +1,10 @@
+{
+  "name": "example-genimage",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Headless smoke / CLI for rigGenImage (Hugging Face text-to-image)",
+  "window": { "width": 640, "height": 360, "title": "example-genimage" },
+  "dependencies": [
+    { "name": "rigGenImage", "url": "https://github.com/rigkid/rigGenImage.git", "ref": "main" }
+  ]
+}
