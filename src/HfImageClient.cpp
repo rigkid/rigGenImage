@@ -2,6 +2,7 @@
 
 #include "core/json.h"
 #include "GenImageModels.h"
+#include "HfImageBackend.h"
 
 #include <chrono>
 #include <cstdlib>
@@ -27,12 +28,8 @@ struct CurlOnce {
 };
 static CurlOnce g_curl;
 
-std::string tokenFromEnv() {
-	const char* t = std::getenv("HF_TOKEN");
-	if (!t || t[0] == '\0') {
-		return {};
-	}
-	return t;
+std::string activeToken() {
+	return HfImageBackend::effectiveToken();
 }
 
 bool looksLikeImage(const std::vector<uint8_t>& bytes) {
@@ -220,7 +217,7 @@ HfImageClientResponse generateOnceWithRetry(const GenImageRequest& req, const st
 } // namespace
 
 bool HfImageClient::hasToken() {
-	return !tokenFromEnv().empty();
+	return !activeToken().empty();
 }
 
 HfImageClientResponse HfImageClient::generate(const GenImageRequest& req, int timeoutMs) {
@@ -242,7 +239,7 @@ HfImageClientResponse HfImageClient::generate(const GenImageRequest& req, int ti
 		out.error = "model does not support this mode";
 		return out;
 	}
-	const std::string token = tokenFromEnv();
+	const std::string token = activeToken();
 	if (token.empty()) {
 		out.error = "HF_TOKEN not set";
 		return out;

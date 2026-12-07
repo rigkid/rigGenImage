@@ -55,9 +55,10 @@ if (svc.poll(done) && done.ok) {
 
 Provider availability varies - a rejected model surfaces the HTTP error, never a silent no-op.
 
-**Token:** set `HF_TOKEN` in the environment. Never stored in prefs, `.rig`, or logs. Create a
-token with Inference Providers permission at
-[huggingface.co/settings/tokens](https://huggingface.co/settings/tokens).
+**Token:** set `HF_TOKEN` in the environment, or pass a RAM-only token for the current process
+via `HfImageBackend::setSessionToken(...)` (exposed in `examples/example-gui`). Never stored in
+prefs (`rigkit_settings.json`), `.rig`, or logs. Create a token with Inference Providers
+permission at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens).
 
 **Cost:** about $0.003 per image for FLUX.1-schnell (provider pass-through); edit/fill models
 cost more.

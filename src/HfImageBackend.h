@@ -24,6 +24,17 @@ class HfImageBackend : public IGenImageBackend {
 	GenImageBackendResult generate(const GenImageRequest& req,
 								   const GenImageJobControl& job) override;
 
+	/**
+	 * @brief Set an in-memory Hugging Face token for the current process only.
+	 * @details Never written to `rigkit_settings.json`, `.rig`, or logs. Pass an empty string to
+	 * clear and fall back to the `HF_TOKEN` environment variable. Thread-safe.
+	 */
+	static void setSessionToken(std::string token);
+	static bool hasSessionToken();
+	static bool hasEnvToken();
+	/** @brief Active token: session override when set, else `HF_TOKEN` from the environment. */
+	static std::string effectiveToken();
+
   private:
 	const GenImagePrefs& m_prefs;
 };

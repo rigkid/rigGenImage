@@ -34,6 +34,7 @@ class GenImagePanel : public rigkit::ImGuiPanel {
 	std::string m_model;
 	char m_prompt[512] = "a simple red cube on a wooden table, studio light";
 	char m_negative[256] = "";
+	char m_sessionToken[256] = "";
 	int m_width = 1024;
 	int m_height = 1024;
 	int m_steps = 4;

@@ -1,5 +1,7 @@
 #include "GenImagePanel.h"
 
+#include "HfImageBackend.h"
+#include "SelectableText.h"
 #include "rigGenImage.h"
 
 #include <imgui.h>
@@ -86,10 +88,36 @@ void GenImagePanel::renderContents() {
 	if (!backend) {
 		ImGui::TextWrapped("No image-generation backend is registered.");
 	} else if (!st.available) {
-		ImGui::TextWrapped("Unavailable: %s", st.unavailableReason.c_str());
-		if (st.backendId == "hf" && st.unavailableReason.find("HF_TOKEN") != std::string::npos) {
+		rigkit::selectableTextWrapped("##gen_unavail", "Unavailable: " + st.unavailableReason);
+	}
+
+	if (backend && st.backendId == "hf") {
+		const bool hasSession = rigkit::HfImageBackend::hasSessionToken();
+		const bool hasEnv = rigkit::HfImageBackend::hasEnvToken();
+		if (!st.available || hasSession) {
+			ImGui::SetNextItemWidth(260.f);
+			ImGui::InputTextWithHint("##hf_session_token", "Paste HF_TOKEN (session only)",
+									 m_sessionToken, sizeof(m_sessionToken),
+									 ImGuiInputTextFlags_Password);
+			ImGui::SameLine();
+			ImGui::BeginDisabled(std::strlen(m_sessionToken) == 0);
+			if (ImGui::Button("Use token")) {
+				rigkit::HfImageBackend::setSessionToken(m_sessionToken);
+				std::memset(m_sessionToken, 0, sizeof(m_sessionToken));
+			}
+			ImGui::EndDisabled();
+			if (hasSession) {
+				ImGui::SameLine();
+				if (ImGui::Button("Clear token")) {
+					rigkit::HfImageBackend::setSessionToken({});
+				}
+			}
 			ImGui::TextDisabled(
-				"Set HF_TOKEN in your environment and restart to use the Hugging Face backend.");
+				hasSession
+					? "Using session token in RAM only (not saved to rigkit_settings.json)."
+					: (hasEnv ? "Using HF_TOKEN from environment."
+							  : "Kept in RAM only, never saved to settings JSON. Set HF_TOKEN in "
+								"your environment to persist across restarts."));
 		}
 	}
 
@@ -163,7 +191,7 @@ void GenImagePanel::renderContents() {
 	ImGui::TextDisabled("%s", svc.statusText().c_str());
 
 	if (!m_resultInfo.empty()) {
-		ImGui::TextWrapped("%s", m_resultInfo.c_str());
+		rigkit::selectableTextWrapped("##gen_result_info", m_resultInfo);
 	}
 
 	if (m_tex.tex != 0) {

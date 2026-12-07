@@ -28,7 +28,8 @@ void rigGenImage::setup() {
 	m_service.setOutputDir(AppPaths::joinPath(AppPaths::getUserDataDir(), "genimage"));
 
 	if (auto* settings = engine->getSettingsManager()) {
-		settings->registerPreferences("rigGenImage.gen", "rigGenImage", &m_service.prefs());
+		settings->registerPreferences("rigGenImage.gen", "rigGenImage", &m_service.prefs(), nullptr,
+									  "AI");
 		settings->clearDirty();
 	}
 

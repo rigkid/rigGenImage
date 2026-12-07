@@ -2,11 +2,49 @@
 
 #include "GenImageModels.h"
 
+#include <cstdlib>
+#include <mutex>
+
 #if defined(RIGGENIMAGE_HAS_CURL)
 #include "HfImageClient.h"
 #endif
 
 namespace rigkit {
+namespace {
+
+std::mutex g_hfTokenMu;
+std::string g_hfSessionToken;
+
+std::string envToken() {
+	const char* t = std::getenv("HF_TOKEN");
+	return (t && t[0] != '\0') ? std::string(t) : std::string{};
+}
+
+} // namespace
+
+void HfImageBackend::setSessionToken(std::string token) {
+	std::lock_guard<std::mutex> lock(g_hfTokenMu);
+	g_hfSessionToken = std::move(token);
+}
+
+bool HfImageBackend::hasSessionToken() {
+	std::lock_guard<std::mutex> lock(g_hfTokenMu);
+	return !g_hfSessionToken.empty();
+}
+
+bool HfImageBackend::hasEnvToken() {
+	return !envToken().empty();
+}
+
+std::string HfImageBackend::effectiveToken() {
+	{
+		std::lock_guard<std::mutex> lock(g_hfTokenMu);
+		if (!g_hfSessionToken.empty()) {
+			return g_hfSessionToken;
+		}
+	}
+	return envToken();
+}
 
 GenImageBackendStatus HfImageBackend::status() const {
 	GenImageBackendStatus st;
@@ -15,7 +53,7 @@ GenImageBackendStatus HfImageBackend::status() const {
 	st.cloud = true;
 	st.actualDevice = "router.huggingface.co";
 #if defined(RIGGENIMAGE_HAS_CURL)
-	if (HfImageClient::hasToken()) {
+	if (!effectiveToken().empty()) {
 		st.available = true;
 		st.actualBackend = "cloud-https";
 	} else {

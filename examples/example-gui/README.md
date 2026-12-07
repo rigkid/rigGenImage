@@ -9,8 +9,9 @@ cmake --build packs/rigGenImage/examples/example-gui/build --target example-gui
 ```
 
 Stays open even when `HF_TOKEN` is unset, showing why the Hugging Face backend is unavailable
-and disabling **Generate** until a backend can run. Set `HF_TOKEN` in the environment to generate
-images and preview them in the window.
+and disabling **Generate** until a backend can run. Provide `HF_TOKEN` either via the environment
+(persists across restarts) or via the masked **Paste HF_TOKEN (session only)** input in the panel
+(held in RAM only, never saved to `rigkit_settings.json`).
 
 Pass `--smoke` to verify startup and panel creation and exit `0` without blocking.
 
