@@ -4,6 +4,8 @@
 #include "core/pack/PackRegistry.h"
 #include "core/util/AppPaths.h"
 #include "core/util/MSettings.h"
+#include "ecs/MEcs.h"
+#include "ecs/SystemRegistry.h"
 #include "HfImageBackend.h"
 
 #include <spdlog/spdlog.h>
@@ -24,6 +26,10 @@ void rigGenImage::setup() {
 	if (!engine) {
 		return;
 	}
+	auto* ecs = engine->getECSManager();
+	if (!ecs) {
+		return;
+	}
 
 	m_service.setOutputDir(AppPaths::joinPath(AppPaths::getUserDataDir(), "genimage"));
 
@@ -33,12 +39,19 @@ void rigGenImage::setup() {
 		settings->clearDirty();
 	}
 
-	spdlog::info("[rigGenImage] setup - out='{}' backends={}", m_service.outputDir(),
-				 m_service.backends().size());
+	ecs->registerSystem("SGenImageTrigger", SystemPhase::Update, [this](MEcs& e, float dt) {
+		ecs::SGenImageTrigger(e, dt, m_service, m_triggerByEntity, m_sourceFn, m_doneFn);
+	});
+
+	spdlog::info("[rigGenImage] setup - out='{}' backends={} (SGenImageTrigger)",
+				 m_service.outputDir(), m_service.backends().size());
 }
 
 void rigGenImage::cleanup() {
 	m_service.cancel();
+	m_triggerByEntity.clear();
+	m_sourceFn = {};
+	m_doneFn = {};
 	if (auto* engine = getEngine()) {
 		if (auto* settings = engine->getSettingsManager()) {
 			settings->unregisterPreferences("rigGenImage.gen");

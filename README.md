@@ -9,6 +9,11 @@ Local engines are leaf packs (**rigStableDiffusion**) that register their own ba
 
 No Dear ImGui here. Chrome lives in the app (the PixelPlotter Generate panel).
 
+`SGenImageTrigger` (Update) watches `CGenImageJob` from **rigGenImageComponent**: rising-edge
+`trigger`, `cooldownSec`, single-flight queue through `GenImageService`. Hosts call
+`setSourceProvider` to supply img2img PNG bytes (buffers stay off the POD) and
+`setDoneHandler` to apply results (texture swap, mutation count).
+
 ## Backends
 
 | Id | Where | Needs |
