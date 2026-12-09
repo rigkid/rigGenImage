@@ -45,7 +45,7 @@ void GenImageGuiApp::setup() {
 	packs->setupAll();
 	m_gen = packs->getPack<rigkit::rigGenImage>();
 
-	if (auto* mui = rigkit::authorMui(*m_engine)) {
+	if (auto* mui = rigkit::rigImGui::mui(m_engine)) {
 		if (auto* wm = mui->getWindowManager()) {
 			m_panel = wm->createWindow<GenImagePanel>(m_gen).get();
 			wm->showWindow("Generate Image");
