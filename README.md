@@ -1,4 +1,4 @@
-# rigGenImage
+﻿# rigGenImage
 
 Image-generation trunk for RigKit hosts. `GenImageService` runs one job at a time on a worker
 thread (submit, poll, cancel), writes a PNG + JSON sidecar under the app user-data `genimage/`
@@ -99,3 +99,5 @@ cmake --build packs/rigGenImage/examples/example-gui/build --target example-gui
 `GenImageService` is the one owner. `example-pixelEditor` registers a Colibri `generate_image`
 tool (`needsConfirm`, optional `mode` / `strength` / `backend`) that submits the same service.
 Midjourney is not supported (no public API).
+
+[API/docs](https://rigkid.github.io/rigGenImage/)
