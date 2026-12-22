@@ -40,5 +40,5 @@ class GenImagePanel : public rigkit::ImGuiPanel {
 	int m_steps = 4;
 	int m_seed = -1;
 	std::string m_resultInfo;
-	rig::image::GpuTexture m_tex;
+	rigkit::image::GpuTexture m_tex;
 };

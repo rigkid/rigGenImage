@@ -33,8 +33,8 @@ void GenImagePanel::poll() {
 		m_resultInfo = "Failed: " + result.error;
 		return;
 	}
-	rig::image::destroy(m_tex);
-	const bool shown = rig::image::loadTexture(result.pngPath, m_tex);
+	rigkit::image::destroy(m_tex);
+	const bool shown = rigkit::image::loadTexture(result.pngPath, m_tex);
 	m_resultInfo = std::string(shown ? "" : "Saved, but preview could not load: ") +
 				   result.pngPath + "\nRuns on: " + result.actualBackend +
 				   (result.actualDevice.empty() ? "" : " (" + result.actualDevice + ")") +
@@ -42,7 +42,7 @@ void GenImagePanel::poll() {
 }
 
 void GenImagePanel::releaseImage() {
-	rig::image::destroy(m_tex);
+	rigkit::image::destroy(m_tex);
 }
 
 void GenImagePanel::renderContents() {

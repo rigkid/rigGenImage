@@ -140,13 +140,13 @@ std::string GenImageService::makeOutputStem(const GenImageRequest& req) const {
 	namespace fs = std::filesystem;
 	std::string dir = m_outputDir;
 	if (dir.empty()) {
-		dir = AppPaths::joinPath(AppPaths::getUserDataDir(), "genimage");
+		dir = appPaths::joinPath(appPaths::getUserDataDir(), "genimage");
 	}
 	std::error_code ec;
 	fs::create_directories(dir, ec);
 	const auto stamp = std::chrono::steady_clock::now().time_since_epoch().count();
 	const std::string stem = sanitizeStem(req.prompt) + "-" + std::to_string(stamp);
-	return AppPaths::joinPath(dir, stem);
+	return appPaths::joinPath(dir, stem);
 }
 
 bool GenImageService::writeOutputs(const GenImageRequest& req, const GenImageBackendResult& run,
